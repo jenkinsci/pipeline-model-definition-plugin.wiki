@@ -1,7 +1,7 @@
 The [plugin page on the Jenkins project wiki](https://wiki.jenkins-ci.org/display/JENKINS/Pipeline+Model+Definition+Plugin) always will contain a full list of changes in releases of the Declarative Pipelines plugin, but you can find more detail on specific changes here.
 
 ## Version 0.5
-* *Release Date*: Unreleased
+* *Release Date*: November 2, 2016
 * *Major Changes*:
     * *COMPATIBILITY BREAKING SYNTAX CHANGE*: Steps inside a `stage` now need to be in a `steps` block. This was needed to support per-`stage` configuration of a number of sections, as described below.
     * New `post` section supported inside a `stage` for post-`stage` actions. This behaves the same as the `postBuild` section, but runs after a single `stage`.
