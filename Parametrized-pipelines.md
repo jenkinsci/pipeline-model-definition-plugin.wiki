@@ -39,18 +39,6 @@ You can also ask for multiple choice items, and stack up the input required:
     }
 ```
 
-The choices are newline separated. 
+The choices string is newline separated. 
 
-# Other job properties
 
-```
-pipeline {
-    agent any
-    
-    jobProperties {
-        buildDiscarder(logRotator(numToKeepStr:'5'))
-    }
-    
-    ...
-}
-```
