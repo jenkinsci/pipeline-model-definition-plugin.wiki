@@ -10,6 +10,7 @@
 * [Triggering runs](Trigger-runs)
 * [Parametrized pipelines](Parametrized-pipelines)
 * [Pipeline options and log rotation](Pipeline-properties)
+* [Advanced pipeline authoring](Advanced)
 * [Wrappers](Wrappers)
 
 **Examples**
