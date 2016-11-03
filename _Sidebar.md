@@ -7,7 +7,7 @@
 * [Notifications](Notifications)
 * [Deployment](Deployment)
 * [Parallelism](Parallelism)
-* [Triggering runs]
+* [Triggering runs](Trigger-runs)
 * [Triggers, Parameters and Job Properties](Triggers-parameters-and-job-properties)
 * [Wrappers](Wrappers)
 
