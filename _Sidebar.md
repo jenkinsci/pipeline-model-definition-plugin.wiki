@@ -8,7 +8,8 @@
 * [Deployment](Deployment)
 * [Parallelism](Parallelism)
 * [Triggering runs](Trigger-runs)
-* [Triggers, Parameters and Job Properties](Triggers-parameters-and-job-properties)
+* [Parametrized pipelines](Parametrized-pipelines)
+* [Pipeline options and log rotation](Triggers-parameters-and-job-properties)
 * [Wrappers](Wrappers)
 
 **Examples**
