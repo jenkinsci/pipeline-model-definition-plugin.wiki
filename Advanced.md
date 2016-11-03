@@ -5,7 +5,8 @@ The pipeline you have seen so far has been mostly declarative. You can do a lot 
 
 If you need to use lower level pipeline script inside stages, you can using `script` - this is a powerful tool not to be used lightly: 
 
-```pipeline {
+```
+pipeline {
       agent any
       stages {
         stage('build') {
