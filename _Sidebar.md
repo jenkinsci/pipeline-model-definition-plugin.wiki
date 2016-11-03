@@ -1,6 +1,5 @@
 **Documentation**
 * [Getting Started](getting started)
-* [Version History and Changes](Version-History-and-Changes)
 * [Running multiple steps](Running-multiple-steps)
 * [Controlling your build environment](Controlling-your-build-environment)
 * [Environment variables](Environment-variables)
