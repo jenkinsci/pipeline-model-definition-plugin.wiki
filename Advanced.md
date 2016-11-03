@@ -3,7 +3,7 @@ The pipeline you have seen so far has been mostly declarative. You can do a lot 
 
 # Using pipeline scripting inside stages 
 
-If you need to use lower level pipeline script inside stages, you can using `script` - this is a powerful tool not to be used lightly: 
+If you need to use lower level pipeline script inside stages, you can using `script` - this is a powerful tool not to be used lightly. The `script` block allows you to use the full power of pipeline.
 
 ```
 pipeline {
