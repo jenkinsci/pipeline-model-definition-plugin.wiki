@@ -11,6 +11,7 @@
 * [Parametrized pipelines](Parametrized-pipelines)
 * [Pipeline options and log rotation](Pipeline-properties)
 * [Advanced pipeline authoring](Advanced)
+* [Version history and changes](Version-History-and-Changes)
 
 **Examples**
 * [Using multiple steps, stages and notifications](Using-multiple-steps,-stages-and-notifications)
