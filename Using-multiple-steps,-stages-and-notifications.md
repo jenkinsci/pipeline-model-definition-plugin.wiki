@@ -1,7 +1,6 @@
 You have probably landed here are you are in a hurry, and want to eyeball a real example. Here is one that builds the pipeline config plugin itself (it builds itself, in itself, also known as 'eating your own dogfood'): 
 
-```
-
+```groovy
 pipeline {
     tools {
         maven "Maven 3.3.9"
