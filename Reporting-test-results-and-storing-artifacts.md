@@ -27,7 +27,7 @@ stage('some-stage') {
     steps {
         sh 'do-something.sh'
     }
-    post {
+    postBuild {
         failure {
             sh 'rollback.sh'
         }
@@ -47,7 +47,6 @@ pipeline {
             }
         }
     }
-
     postBuild {
         always {
             archive "target/**/*"
