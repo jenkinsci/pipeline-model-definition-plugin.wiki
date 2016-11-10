@@ -1,4 +1,4 @@
-One important option you may want to set up is the log rotation - ie how long pipeline runs are retained for: 
+One important option you may want to set up is the log rotation - i.e., how long pipeline runs are retained for: 
 
 
 ```
@@ -13,4 +13,4 @@ pipeline {
 }
 ```
 
-There are other advanced properties that you may need to set from time to time - they go in this section. It is likely you won't need more than what is shown above. 
+There are other advanced properties that you may need to set from time to time - they go in this section. It is likely you won't need more than what is shown above.

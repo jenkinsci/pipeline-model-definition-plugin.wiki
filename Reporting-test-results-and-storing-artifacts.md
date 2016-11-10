@@ -1,4 +1,4 @@
-If you have a test runner (such as maven surefire, or many of the javascript runners) the chances are it can output the junit/xml style of test result reports. If so, recording them is easy: 
+If you have a test runner (such as maven surefire, or many of the javascript runners) chances are it can output the junit/xml style of test result reports. If so, recording them is easy: 
 
 ```groovy
 postBuild {
@@ -10,7 +10,7 @@ postBuild {
 
 This will always grab the test results and let Jenkins track them, calculate trends and report on them. Jenkins has plugins for pretty much all other types of test runners too. A build that has failing tests is marked as `UNSTABLE` (to separate it from `FAILED`).
 
-If you want to store an artifact for downloading later (ie keep a record of it): 
+If you want to store an artifact for downloading later (ie keep a record of it):
 
 ```groovy
 postBuild {
@@ -35,7 +35,7 @@ stage('some-stage') {
 }
 ```
 
-A more complete example: 
+A more complete example:
 
 ```groovy
 pipeline {

@@ -1,17 +1,17 @@
-How to use `parallel` and why (e.g. running same tests over multiple browser platforms)
+How to use `parallel` and why (e.g. for running the same tests over multiple browser platforms)
 
-You can use parallelism inside pipelines for a few reasons: 
+You can use parallelism inside pipelines for a few reasons:
 
 * Split up a test suite on a powerful machine
 * Run tests across different operating systems or environments
 * Distribute work across a cluster
 
-The aim of all this is to shorten the length of the pipeline run. 
+The aim of all this is to shorten the length of the pipeline run.
 
 ## Split up a test suite
 
 
-In this case, we will split our tests in to two:
+In this case, we will split our tests into two:
 ```
 pipeline {
     agent label:''
@@ -33,14 +33,14 @@ pipeline {
     }    
 }
 ```
-This makes use of one single agent, and spins off 2 runs of the steps inside each parallel branch, as separate processes. 
+This makes use of one single agent, and spins off 2 runs of the steps inside each parallel branch, as separate processes.
 
-The steps: 
+The steps:
 ```
                     sh "echo testing FFX"
                     sh "echo more steps"
 ```
-Are run at the same time as: 
+Are run at the same time as:
 ```
                     sh "echo testing Chrome"
                     sh "echo more steps"
@@ -48,7 +48,7 @@ Are run at the same time as:
 
 ## Testing across operating systems
 
-Lets run steps on different platforms at the same time:
+Let's run steps on different platforms at the same time:
 ```
 pipeline {
     agent none
@@ -78,18 +78,18 @@ pipeline {
 }
 ```
 
-The key difference here is that there is `image none` and then in each parallel section, we use `node` to go and fetch an agent that suits, and run steps on it remotely. 
+The key difference here is that there is `image none` and then in each parallel section, we use `node` to go and fetch an agent that suits, and run steps on it remotely.
 
 ## Distributing work
 
-You don't have to use different `node` labels. You can use the same one as many times as you like and Jenkins will try to schedule the work on free agents that are suitable: 
+You don't have to use different `node` labels. You can use the same one as many times as you like and Jenkins will try to schedule the work on free agents that are suitable:
 
 ```
                 "Browser Testing" : {
                     node('linux') {
                         sh "echo browser testing"    
                     }
-                }, 
+                },
                 "Unit Testing" : {
                     node('linux') {
                         sh "echo unit testing"    
@@ -100,6 +100,6 @@ You don't have to use different `node` labels. You can use the same one as many 
 
 
 
-There is a lot more you can do with parallelism, but this is a start. 
+There is a lot more you can do with parallelism, but this is a start.
 
-Note that parallelism happens inside a running pipeline - you can also have multiple instances of a pipeline running concurrently, even if you don't use `parallel`. 
+Note that parallelism happens inside a running pipeline - you can also have multiple instances of a pipeline running concurrently, even if you don't use `parallel`.

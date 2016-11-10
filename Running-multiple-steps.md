@@ -4,7 +4,7 @@ Pipelines are made up of multiple steps that allow you to build, test and deploy
 
 Think of a step as like a single command that does a single action. When a step succeeds it moves onto the next step. When a step fails to execute correctly the Pipeline will fail.
 
-When all the steps in the Pipeline have successfully completed the Pipeline is considered successfully executed.
+When all the steps in the Pipeline have successfully completed, the Pipeline is considered successfully executed.
 
 ### Linux, BSD and macOS
 
@@ -53,7 +53,7 @@ pipeline {
 ```
 
 
-## Timeouts, retries and more 
+## Timeouts, retries and more
 
 There are some powerful steps that "wrap" other steps that can easily solve problems like retrying (`retry`) steps until successful or bailing out if a step takes too long (`timeout`).
 
@@ -67,7 +67,7 @@ pipeline {
                     sh 'echo deploying...'
                  }
                  timeout(time: 3, unit: 'MINUTES') {
-                    sh 'echo checking health...' 
+                    sh 'echo checking health...'
                  }            
              }
          }
@@ -77,22 +77,22 @@ pipeline {
 
 The `deploy` stage retries a script 3 times, and then waits for up to 3 minutes for the "health check" script to run. If it did not complete in 3 minutes, the pipeline will have failed at the "deploy" stage.
 
-Steps like `timeout` and `retry` contain other steps and you can have any steps run within them as you like - even `timeout` and `retry`. 
+Steps like `timeout` and `retry` contain other steps and you can have any steps run within them as you like - even `timeout` and `retry`.
 
-We can compose these steps together. For example, if we wanted to retry our deployment 5 times, but never want to spend more than 3 minutes before failing the pipeline stage: 
+We can compose these steps together. For example, if we wanted to retry our deployment 5 times, but never want to spend more than 3 minutes before failing the pipeline stage:
 
 ```
    timeout(time: 3, unit: 'MINUTES') {
        retry(5) {    
            sh 'echo deploying'
            sh 'echo verifying...'
-       } 
-   } 
+       }
+   }
 ```
 
 ## Cleaning up after yourself
 
-When the build has run, you may need to run steps to clean up, or take some action based on the outcome. This is where the `postBuild` section comes in handy: 
+When the build has run, you may need to run steps to clean up, or take some action based on the outcome. This is where the `postBuild` section comes in handy:
 
 ```
 pipeline {
@@ -126,7 +126,7 @@ pipeline {
 }
 ```
 
-You can also run cleanup steps per stage as well if you like: 
+You can also run cleanup steps per stage as well if you like:
 
 ```
 pipeline {

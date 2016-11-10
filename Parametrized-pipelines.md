@@ -1,5 +1,5 @@
-You can define pipelines as requiring some parameters (from the user, or from an api call) before they can start. 
-These parameters can control what the pipeline does, for example what environment it may be deploying applications in to. 
+You can define pipelines as requiring some parameters (from the user, or from an api call) before they can start.
+These parameters can control what the pipeline does, for example what environment it may be deploying applications into. 
 
 
 # Parameters
@@ -7,11 +7,11 @@ These parameters can control what the pipeline does, for example what environmen
 ```
 pipeline {
     agent any
-    
+
     parameters {
         booleanParam(defaultValue: true, description: '', name: 'flag')
     }
-    
+
     stages {
         stage("foo") {
             steps {
@@ -22,15 +22,15 @@ pipeline {
 }
 ```
 
-This will ask for a true/false value when the pipeline is run. 
+This will ask for a true/false value when the pipeline is run.
 
-You can also ask for string input: 
+You can also ask for string input:
 
 ```
 stringParam(defaultValue: true, description: '', name: 'flag')
-``` 
+```
 
-You can also ask for multiple choice items, and stack up the input required: 
+You can also ask for multiple choice items, and stack up the input required:
 
 ```
     parameters {
@@ -39,6 +39,4 @@ You can also ask for multiple choice items, and stack up the input required:
     }
 ```
 
-The choices string is newline separated. 
-
-
+The choices string is newline separated.

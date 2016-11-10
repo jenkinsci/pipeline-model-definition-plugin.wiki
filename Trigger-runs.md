@@ -1,26 +1,26 @@
-# Triggers 
+# Triggers
 
-Runs of a pipeline are normally triggered by a SCM change. However, you can specify other triggers like a cron based schedule: 
+Runs of a pipeline are normally triggered by a SCM change. However, you can specify other triggers like a cron-based schedule:
 
 ```
 pipeline {
     agent any
-    
+
     triggers {
         cron '@daily'
     }
-    
+
    ...
 }
 ```
 
-This will run the pipeline once per day. The unix cron style syntax is supported.
+This will run the pipeline once per day. The Unix cron style syntax is supported.
 
 # Additional repositories
 
-A pipeline, even one that is defined a Jenkinsfile, can also bring in other source repositories as needed. 
+A pipeline, even one that is defined a Jenkinsfile, can also bring in other source repositories as needed.
 
-For example: 
+For example:
 
 ```
 pipeline {
@@ -33,7 +33,7 @@ pipeline {
                 stash includes: 'app/*.py', name: 'stuff'
             }
         }
-        
+
         stage('testing') {
             agent label:'master'
             steps {
@@ -42,14 +42,14 @@ pipeline {
 
                 // we unstash our stuff from before (as this may be a different node)
                 unstash 'stuff'
-                
+
                 sh 'run-test-suite.sh'    
 
             }
 
         }
     }
-    
+
 }
 ```
 
