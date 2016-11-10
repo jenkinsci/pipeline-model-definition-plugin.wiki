@@ -5,7 +5,7 @@ Pipelines are a series of steps that allow you to orchestrate the work required 
 # Quick Start
 ## Java
 
-```
+```groovy
 pipeline {
   agent docker:'maven:3.3.3'
   stages {
@@ -21,7 +21,7 @@ pipeline {
 
 ## Node.js / JavaScript
 
-```
+```groovy
 pipeline {
   agent docker:'node:6.3'
   stages {
@@ -38,7 +38,7 @@ pipeline {
 
 ## Ruby
 
-```
+```groovy
 pipeline {
   agent docker:'ruby:2.1'
   stages {
@@ -53,7 +53,7 @@ pipeline {
 ```
 
 ## Python
-```
+```groovy
 pipeline {
   agent docker:'python:3.5.1'
   stages {
@@ -69,7 +69,7 @@ pipeline {
 
 ## PHP
 
-```
+```groovy
 pipeline {
   agent docker:'php'
   stages {
