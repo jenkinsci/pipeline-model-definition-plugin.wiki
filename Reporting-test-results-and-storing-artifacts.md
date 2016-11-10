@@ -1,6 +1,6 @@
 If you have a test runner (such as maven surefire, or many of the javascript runners) the chances are it can output the junit/xml style of test result reports. If so, recording them is easy: 
 
-```
+```groovy
 postBuild {
   always {
     junit "path/to/xml"
@@ -12,7 +12,7 @@ This will always grab the test results and let Jenkins track them, calculate tre
 
 If you want to store an artifact for downloading later (ie keep a record of it): 
 
-```
+```groovy
 postBuild {
    success {
       archive "target/**/*"
@@ -22,7 +22,7 @@ postBuild {
 
 You can also run actions, such as notifications, artifact archiving, or any arbitrary step, after individual stages:
 
-```
+```groovy
 stage('some-stage') {
     steps {
         sh 'do-something.sh'
@@ -37,8 +37,7 @@ stage('some-stage') {
 
 A more complete example: 
 
-```
-
+```groovy
 pipeline {
     agent docker:"java"
     stages {
