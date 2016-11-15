@@ -1,4 +1,4 @@
-One important option you may want to set up is the log rotation - ie how long pipeline runs are retained for: 
+One important option you may want to set up is the log rotation, meaning how long pipeline runs are retained for: 
 
 
 ```
