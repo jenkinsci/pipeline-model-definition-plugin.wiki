@@ -83,7 +83,7 @@ pipeline {
 ```
 
 # Create your first Pipeline
-To get started quickly with Pipeline:
+To get started quickly with Pipeline (assuming you have already downloaded and installed Jenkins):
 
 1. Copy one of the examples into your repository and name it `Jenkinsfile`
 
