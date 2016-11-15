@@ -1,4 +1,4 @@
-How to use `parallel` and why (e.g. running same tests over multiple browser platforms)
+How to use `parallel` and why (e.g., for running same tests over multiple browser platforms)
 
 You can use parallelism inside pipelines for a few reasons: 
 
@@ -11,7 +11,7 @@ The aim of all this is to shorten the length of the pipeline run.
 ## Split up a test suite
 
 
-In this case, we will split our tests in to two:
+In this case, we will split our tests into two:
 ```
 pipeline {
     agent label:''
@@ -48,7 +48,7 @@ Are run at the same time as:
 
 ## Testing across operating systems
 
-Lets run steps on different platforms at the same time:
+Let's run steps on different platforms at the same time:
 ```
 pipeline {
     agent none
