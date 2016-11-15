@@ -84,6 +84,7 @@ pipeline {
 
 # Create your first Pipeline
 To get started quickly with Pipeline:
+
 1. Copy one of the examples into your repository and name it `Jenkinsfile`
 
 2. Click the **New Item** menu within Jenkins
