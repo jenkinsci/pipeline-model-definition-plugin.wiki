@@ -3,7 +3,7 @@ As your pipeline grows to accomodate deployment, you will have multiple stages. 
 
 ## Multiple stages
 
-Adding more stages makes clear what you pipeline is doing. 
+Adding more stages makes clear what your pipeline is doing. 
 
 ```
 pipeline {
