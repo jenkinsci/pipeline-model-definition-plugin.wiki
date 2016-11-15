@@ -86,10 +86,10 @@ pipeline {
 To get started quickly with Pipeline:
 - Copy one of the examples into your repository and name it `Jenkinsfile`
 - Click the **New Item** menu within Jenkins
-- Provide a name for your new item (e.g. **My Pipeline**) and select **Multibranch Pipeline**
+- Provide a name for your new item (e.g., **My Pipeline**) and select **Multibranch Pipeline**
 - Click the **Add Source** button, choose the type of repository you want to use, and fill in the details.
 - Click the **Save** button and watch your first Pipeline run!
 
-You may need to modify one of the example `Jenkinsfile`'s to make it run with your project. Try modifying the `sh` command to run the same command you would run on your local machine.
+You may need to modify one of the example `Jenkinsfile`s to make it run with your project. Try modifying the `sh` command to run the same command you would run on your local machine.
 
 After you have set up your Pipeline, Jenkins will automatically detect any new Branches or Pull Requests that are created in your repository and start running Pipelines for them.
