@@ -40,7 +40,7 @@ pipeline {
 ```
 
 ## 3. I like to drive stick, get out of my way
-In this case, put `agent none` as your agent directive. Pipeline won't try to find an agent to run on, or pull any docker images. Inside your `stage ...` directives, you will need to specify what `node` to run on, should you need one. 
+In this case, put `agent none` as your agent directive. Pipeline won't try to find an agent to run on, or pull any Docker images. Inside your `stage ...` directives, you will need to specify what `node` to run on, should you need one. 
 
 
 Example:
