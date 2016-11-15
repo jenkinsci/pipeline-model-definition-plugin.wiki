@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 One important option you may want to set up is the log rotation - i.e., how long pipeline runs are retained for: 
+=======
+One important option you may want to set up is the log rotation, meaning how long pipeline runs are retained for: 
+>>>>>>> origin/master
 
 
 ```

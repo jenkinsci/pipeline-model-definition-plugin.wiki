@@ -8,9 +8,13 @@ postBuild {
 }
 ```
 
-This will always grab the test results and let Jenkins track them, calculate trends and report on them. Jenkins has plugins for pretty much all other types of test runners too. A build that has failing tests is marked as `UNSTABLE` (to separate it from `FAILED`).
+This will always grab the test results and let Jenkins track them, calculate trends, and report on them. Jenkins has plugins for pretty much all other types of test runners too. A build that has failing tests is marked as `UNSTABLE` (to separate it from `FAILED`).
 
+<<<<<<< HEAD
 If you want to store an artifact for downloading later (ie keep a record of it):
+=======
+If you want to store an artifact for downloading later (i.e., keep a record of it): 
+>>>>>>> origin/master
 
 ```groovy
 postBuild {

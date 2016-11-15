@@ -1,6 +1,10 @@
 # Triggers
 
+<<<<<<< HEAD
 Runs of a pipeline are normally triggered by a SCM change. However, you can specify other triggers like a cron-based schedule:
+=======
+Runs of a pipeline are normally triggered by a SCM change. However, you can specify other triggers, like a cron- based schedule: 
+>>>>>>> origin/master
 
 ```
 pipeline {
@@ -40,7 +44,7 @@ pipeline {
                 // use a different repo to get the test suite:
                 git 'https://github.com/jenkinsci/acceptance-test-harness'
 
-                // we unstash our stuff from before (as this may be a different node)
+                // we unstash our stuff from before (because this may be a different node)
                 unstash 'stuff'
 
                 sh 'run-test-suite.sh'    

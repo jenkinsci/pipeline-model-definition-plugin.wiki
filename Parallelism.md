@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 How to use `parallel` and why (e.g. for running the same tests over multiple browser platforms)
+=======
+How to use `parallel` and why (e.g., for running same tests over multiple browser platforms)
+>>>>>>> origin/master
 
 You can use parallelism inside pipelines for a few reasons:
 
