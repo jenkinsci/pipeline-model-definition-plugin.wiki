@@ -3,7 +3,7 @@ The pipeline you have seen so far has been mostly declarative. You can do a lot 
 
 # Using pipeline scripting inside stages 
 
-If you need to use lower level pipeline script inside stages, you can using `script` - this is a powerful tool not to be used lightly. The `script` block allows you to use the full power of pipeline.
+If you need to use lower-level pipeline script inside stages, you can use `script` - this is a powerful tool not to be used lightly. The `script` block allows you to use the full power of pipeline.
 
 ```
 pipeline {
@@ -49,11 +49,11 @@ pipeline {
 
 # Breaking out of declarative pipeline
 
-Any script you put outside of the `pipeline` construct will be the same as if they were in a `script` block. This is non declarative Groovy CPS DSL that pipeline users under the covers. If those words you just read sound scary, you probably don't want to do this. With great power comes great responsibility. There are a lot less restrictions and validations when you use script outside of `pipeline`. There is also more verbosity to do common things...  
+Any script you put outside of the `pipeline` construct will be the same as if it were in a `script` block. This is non-declarative Groovy CPS DSL that pipeline uses under the covers. If those words sound scary, you probably don't want to do this. With great power comes great responsibility. There are a lot fewer restrictions and validations when you use script outside of `pipeline`. There is also more verbosity to do common things...  
 
 # Finding what steps are available
 
-To see what steps are available, if you go to the page for a pipeline in Jenkins, on the left there will be a link that says "Pipeline Syntax" - click on that and you get a syntax builder that can enumerate what other steps (other than `sh`) are available on your Jenkins instance (installed via plugins normally). 
+To see what steps are available, if you go to the page for a pipeline in Jenkins, on the left there will be a link that says "Pipeline Syntax" - click on that and you get a syntax builder that can enumerate what other steps (other than `sh`) are available on your Jenkins instance (normally installed via plugins). 
 
 # Read more
 
