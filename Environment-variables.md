@@ -19,7 +19,7 @@ pipeline {
 }
 ```
 
-Can add many more variables one per line like so: 
+You can add many more variables, one per line, like so: 
 
 ```
     environment {
@@ -29,4 +29,4 @@ Can add many more variables one per line like so:
 
 ```
 
-Environment variables can be set globally (like the above) or per stage. If they are set per stage they only apply to the running stage. Other stages will not get those environment variables. 
+Environment variables can be set globally (like the above) or per stage. If they are set per stage, they only apply to the running stage. Other stages will not get those environment variables. 
