@@ -90,7 +90,7 @@ To get started quickly with Pipeline:
 
 3. Provide a name for your new item (e.g., **My Pipeline**) and select **Multibranch Pipeline**
 
-4. Click the **Add Source** button, choose the type of repository you want to use, and fill in the details.
+4. Click the **Add Source** button, choose the type of repository you want to use, and fill in the details
 
 5. Click the **Save** button and watch your first Pipeline run!
 
