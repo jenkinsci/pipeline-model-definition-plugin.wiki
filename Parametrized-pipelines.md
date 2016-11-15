@@ -1,5 +1,5 @@
-You can define pipelines as requiring some parameters (from the user, or from an api call) before they can start. 
-These parameters can control what the pipeline does, for example what environment it may be deploying applications in to. 
+You can define pipelines as requiring some parameters (from the user, or from an API call) before they can start. 
+These parameters can control what the pipeline does, for example, what environment it may be deploying applications into. 
 
 
 # Parameters
