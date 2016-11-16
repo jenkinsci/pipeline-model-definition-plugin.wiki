@@ -2,11 +2,6 @@
  
 Pipelines are a series of steps that allow you to orchestrate the work required to build, test and deploy applications. Pipelines are defined in a file called `Jenkinsfile` that is stored in the root of your project's source repository.
 
-////
-testing to see if multi-line comment formatted per markdown is 
-visible when escape characters are used
-////
-
 # Quick Start
 ## Java
 
