@@ -92,22 +92,19 @@ To get started quickly with Pipeline (assuming you have already downloaded and i
 
 1. Copy one of the examples into your repository and name it `Jenkinsfile`
 
-////
-Does the copying in step one involve opening a terminal instance, and should that be mentioned?
-Does the copy have to be in a particular kind of file, such as .txt? Also, would you have a repository already if you had just installed Jenkins, or is this a reference to a generic project repo?
-////
-
 2. Click the **New Item** menu within Jenkins
 
 3. Provide a name for your new item (e.g., **My Pipeline**) and select **Multibranch Pipeline**
 
 4. Click the **Add Source** button, choose the type of repository you want to use, and fill in the details
 
-////
-There is no apparent Add Source button in Jenkins 2.28, only OK at step 4, followed by the config page for the item you chose two steps before
-////
-
 5. Click the **Save** button and watch your first Pipeline run!
+
+////
+Does the copying in step 1 involve opening a terminal instance, and should that be mentioned?
+Does the copy have to be in a particular kind of file, such as .txt? Also, would you have a repository already if you had just installed Jenkins, or is this a reference to a generic project repo?
+There is no apparent Add Source button in Jenkins 2.28, only OK at step 4, followed by the config page for the item you chose at step 2.
+////
 
 You may need to modify one of the example `Jenkinsfile`s to make it run with your project. Try modifying the `sh` command to run the same command you would run on your local machine.
 
