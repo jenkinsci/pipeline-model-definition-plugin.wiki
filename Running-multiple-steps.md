@@ -92,7 +92,7 @@ We can compose these steps together. For example, if we wanted to retry our depl
 
 ## Cleaning up after yourself
 
-When the build has run, you may need to run steps to clean up, or take some action based on the outcome. This is where the `postBuild` section comes in handy:
+When the build has run, you may need to run steps to clean up, or take some action based on the outcome. This is where the `post` section comes in handy:
 
 ```
 pipeline {
@@ -105,7 +105,7 @@ pipeline {
        }
     }
 
-    postBuild {
+    post {
         always {
           sh 'This will always run'
         }

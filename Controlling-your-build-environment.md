@@ -20,6 +20,9 @@ pipeline {
 }
 ```
 
+You can also use a Dockerfile in your source repository - with `agent dockerfile:true`, the Dockerfile at the root of your repository will be built and the resulting image will 
+  be used for a container your build will run in.
+
 
 ## 2. Specifying a Label for a Jenkins agent to run on
 This is useful for when you want to specify a particular machine size, or requirement.

@@ -19,15 +19,11 @@ pipeline {
         }
     }
 
-    postBuild {
+    post {
         always {
             archive "target/**/*"
             junit 'target/surefire-reports/*.xml'
         }
-    }
-
-
-    notifications {
         success {
             mail to:"me@example.com", subject:"SUCCESS: ${currentBuild.fullDisplayName}", body: "Yay, we passed."
         }
@@ -53,6 +49,4 @@ Let's tear this down a bit.
 
 3. `stages`: This is the business end of things. There is a single stage that has a few steps, which perform the maven build.
 
-4. `postBuild`: In this section, the results of the build are archived for future downloading, as are any test results. The use of `junit` looks for any output from a test runner that can output the junit style of XML report. Jenkins knows how to read this, and if it finds errors, will mark the build as *unstable*. Note that this post build section runs `always`.
-
-5. `notifications`: In this section, Andrew spams himself depending on the result of a build, with an amusing message. Go on, email him, he would love to hear from you.
+4. `post`: In this section, the results of the build are archived for future downloading, as are any test results. The use of `junit` looks for any output from a test runner that can output the junit style of XML report. Jenkins knows how to read this, and if it finds errors, will mark the build as *unstable*. Note that this post build section runs `always`. Also in this section, Andrew spams himself depending on the result of a build, with an amusing message. Go on, email him, he would love to hear from you.

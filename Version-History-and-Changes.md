@@ -1,7 +1,7 @@
 The [plugin page on the Jenkins project wiki](https://wiki.jenkins-ci.org/display/JENKINS/Pipeline+Model+Definition+Plugin) always will contain a full list of changes in releases of the Declarative Pipelines plugin, but you can find more detail on specific changes here.
 
 ## Version 0.6
-* *Release Date*: Unreleased
+* *Release Date*: November 17, 2016
 * *Major Changes*:
     * *COMPATIBILITY BREAKING SYNTAX CHANGE*: The `notifications` section has been removed, and the `postBuild` section has been renamed to `post`, for consistency with post-stage actions. Use `post` for what you had been using both `postBuild` and `notifications`.
     * New `dockerfile` option for `agent` to auto-build a Dockerfile (defaults to `ROOT_DIR/Dockerfile` if `dockerfile:true` is used, otherwise uses value of `dockerfile`) and run the build in a container based on that image.

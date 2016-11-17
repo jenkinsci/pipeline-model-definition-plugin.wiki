@@ -1,10 +1,6 @@
 # Triggers
 
-<<<<<<< HEAD
 Runs of a pipeline are normally triggered by a SCM change. However, you can specify other triggers like a cron-based schedule:
-=======
-Runs of a pipeline are normally triggered by a SCM change. However, you can specify other triggers, like a cron- based schedule: 
->>>>>>> origin/master
 
 ```
 pipeline {

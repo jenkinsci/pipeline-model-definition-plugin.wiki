@@ -1,14 +1,10 @@
 email, HipChat, slack, IRC
 
-The `postBuild` section of a pipeline can define both where to send a notification, and on what event.
-<<<<<<< HEAD
-Because notifications are steps, making use of Jenkins plugins to send them is doable. In this example, using email:
-=======
+The `post` section of a pipeline can define both where to send a notification, and on what event.
 Because notifications are steps, making use of Jenkins plugins to send them is doable. In this example, using email: 
->>>>>>> origin/master
 
 ```
-    postBuild {
+    post {
         success {
             mail to:"me@example.com", subject:"SUCCESS: ${currentBuild.fullDisplayName}", body: "Yay, we passed."
         }
@@ -28,11 +24,7 @@ There is also HipChat, Slack, IRC and more (even Yo has a notifier).
 
 (Seriously: https://github.com/jenkinsci/notify-yo-plugin - it won't work in current form with pipeline, however, and I am not even sure if Yo still exists as an app).  
 
-<<<<<<< HEAD
-You can put notifications as top level declarations (inside `pipeline`) or on a per `stage` basis. For example:
-=======
 You can put notifications as top-level declarations (inside `pipeline`) or on a per `stage` basis. For example: 
->>>>>>> origin/master
 
 ```
 pipeline {
