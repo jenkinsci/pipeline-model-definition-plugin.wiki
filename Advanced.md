@@ -46,6 +46,22 @@ pipeline {
 }
 ```
 
+# Controlling when stages execute
+
+Using the `when` construct, you can specify a true/false condition. Depending on the outcome of this condition, the stage will be "skipped". 
+
+The most common usage of this would be to chose what branch to run a stage on: 
+```
+   stage('production') {
+        when {
+            env.BRANCH == 'master'
+        }
+        steps ...
+   }
+```
+
+You can use many other environment variables to programmatically decide if a stage should run. 
+
 
 # Breaking out of declarative pipeline
 
