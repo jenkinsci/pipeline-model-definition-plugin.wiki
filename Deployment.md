@@ -227,9 +227,8 @@ If you want to try this sample for real:
 * Get an AWS account (and create some access keys)
 * Install the serverless library
 * Setup 2 credentials for the secrets in the environment section
-* Fork this repository: https://github.com/michaelneale/sample-serverless - and make it your own
-
-Adapt this pipeline to your needs. 
+* Fork this repository: https://github.com/michaelneale/sample-serverless, and setup a multibranch pipeline pointing to your fork
+* Adapt this pipeline to your needs. 
 
 
 
