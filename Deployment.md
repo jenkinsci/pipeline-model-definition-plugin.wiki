@@ -221,14 +221,23 @@ Note this stage only happens on the `master` branch (by using the `when` conditi
 In this stage (should it make it this far without failure) it will remove the `dev` environment which is used for integration testing (in theory to save money, no need to run code you know you won't need). 
 
 
-## Running this sample
+### Running this sample
 
 If you want to try this sample for real: 
 * Get an AWS account (and create some access keys)
-* Install the serverless library
+* Install the serverless library https://serverless.com/
 * Setup 2 credentials for the secrets in the environment section
 * Fork this repository: https://github.com/michaelneale/sample-serverless, and setup a multibranch pipeline pointing to your fork
-* Adapt this pipeline to your needs. 
+* You can use the https://serverless.com/ tool to create your own start serverless app and adapt the above to your needs.
+
+## Other deployment targets
+
+You could see how the patterns established above could be adapted to many deployment targets. Jenkins is used every day to deploy to every known deployment target on earth, including, often, home grown internal deployment tools. 
+
+Over time you should be able to find more starters/samples on these docs. 
+
+
+
 
 
 
