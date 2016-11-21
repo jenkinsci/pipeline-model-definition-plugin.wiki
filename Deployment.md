@@ -134,6 +134,104 @@ In this example, the "Sanity check" stage actually blocks for input and won't pr
 
 There are also a few other things going on in the human input example above: i.e., `agent none` means that is is up to each stage to get its own `node` to run steps on. This also means that when it is waiting for input from a person, it isn't keeping an agent running (i.e., it can wait for hours or days, with no harm done). 
 
-## Deployment targets and techniques
+# Deployment targets and techniques
 
-[COMING SOON]
+## Deploying a serverless application
+
+To make this a little more concrete, this example builds on the excellent https://serverless.com/ library, which is a tool to automate a lot of stuff around AWS Lambda (https://aws.amazon.com/lambda/). 
+
+Lets dive in to the sample, don't worry if it looks a bit long, it will be explained below:
+
+```
+
+pipeline {
+	agent any	 
+	
+	stages {
+		stage('Unit test') {
+			steps {				
+ 			    sh 'serverless --help' // to ensure it is installed
+			}
+		}			
+		
+		stage('Integration test') {
+			steps {
+				sh 'serverless deploy --stage dev'
+				sh 'serverless invoke --stage dev --function hello'					
+			}
+		}
+				
+		
+	 	stage('Production') {
+			when {
+			   env.BRANCH_NAME == 'master'	
+			}
+			steps {	
+			    parallel (
+				    'us-east-1' : {
+					  sh 'serverless deploy --stage production --region us-east-1'  
+					  sh 'serverless invoke --stage production --region us-east-1 --function hello'
+				    },
+				    'ap-southeast-2' : {
+					  sh 'serverless deploy --stage production --region ap-southeast-2'  
+					  sh 'serverless invoke --stage production --region ap-southeast-2 --function hello'  
+				    }
+				    
+		            )
+			}	
+		}
+		
+		stage('Teardown') {
+			steps {				
+				echo 'No need for DEV environment now, tear it down'
+				sh 'serverless remove --stage dev'	
+			}
+		}
+	 
+	 }
+	
+	
+	 environment {
+	 		AWS_ACCESS_KEY_ID = credentials('AWS_ACCESS_KEY_ID')
+			AWS_SECRET_ACCESS_KEY = credentials('AWS_SECRET_ACCESS_KEY')
+	 }
+
+} 
+```
+
+
+This requires that the "serverless" tool is installed where the build runs (you could run it anywhere, it runs on all platforms). Critical to this is the `environment` section that pulls out some credentials - in this case they are 2 "secret text" types of secrets stored encrypted in Jenkins. These are set to environment variables (and masked in any output so logs/etc don't leak secrets). 
+
+### Unit tests stage
+
+This is really a placeholder to check that serverless is setup correctly. You could also run some in-container unit tests here as well (there isn't really compiling to do for a javscript app like this, so no compile stage). 
+
+### Integration test stage
+
+In this stage we actually push the code to a real AWS region, but in a "dev" capacity (so it doesn't replace production just yet). We then run a "real" test by invoking the "hello" function to check that it works. 
+
+### Production stage
+
+In this stage we push in parallel to all the regions we want to support this application in (in this case, just 2) and do a quick "smoke test" in each. 
+
+Note this stage only happens on the `master` branch (by using the `when` conditional). If you push to any other branch this stage will be skipped. 
+
+### Teardown stage
+
+In this stage (should it make it this far without failure) it will remove the `dev` environment which is used for integration testing (in theory to save money, no need to run code you know you won't need). 
+
+
+## Running this sample
+
+If you want to try this sample for real: 
+* Get an AWS account (and create some access keys)
+* Install the serverless library
+* Setup 2 credentials for the secrets in the environment section
+* Fork this repository: https://github.com/michaelneale/sample-serverless - and make it your own
+
+Adapt this pipeline to your needs. 
+
+
+
+
+
