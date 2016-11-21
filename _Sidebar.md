@@ -5,7 +5,7 @@
 * [Environment variables](Environment-variables)
 * [Reporting test results and storing artifacts](Reporting-test-results-and-storing-artifacts)
 * [Notifications](Notifications)
-* [Deployment](Deployment)
+* [Deployment and credentials](Deployment)
 * [Parallelism](Parallelism)
 * [Triggering runs](Trigger-runs)
 * [Parametrized pipelines](Parametrized-pipelines)
