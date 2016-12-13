@@ -1,4 +1,9 @@
 The [plugin page on the Jenkins project wiki](https://wiki.jenkins-ci.org/display/JENKINS/Pipeline+Model+Definition+Plugin) always will contain a full list of changes in releases of the Declarative Pipelines plugin, but you can find more detail on specific changes here.
+## Version 0.7 (Beta 1)
+* *Release Date*: December 13, 2016
+* *Major Changes*:
+    * *COMPATIBILITY BREAKING SYNTAX CHANGE*: The `jobProperties` section has been renamed to `properties`.
+    * New Jenkins CLI command for validating/linting Declarative `Jenkinsfile`s.
 
 ## Version 0.6
 * *Release Date*: November 17, 2016
