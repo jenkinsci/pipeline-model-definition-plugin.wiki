@@ -4,7 +4,7 @@ One important option you may want to set up is the log rotation, meaning how lon
 pipeline {
     agent any
 
-    jobProperties {
+    properties {
         buildDiscarder(logRotator(numToKeepStr:'5'))
     }
 
