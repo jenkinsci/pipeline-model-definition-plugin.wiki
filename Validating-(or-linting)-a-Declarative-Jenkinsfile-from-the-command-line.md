@@ -10,7 +10,7 @@ ssh -p [sshd port on master] [Jenkins master hostname] declarative-linter < Jenk
 or
 
 ```
-curl -X POST -H `curl 'JENKINS_URL/crumbIssuer/api/xml?xpath=concat(//crumbRequestField,":",//crumb)'` -F 'jenkinsfile="@Jenkinsfile"' JENKINS_URL/pipeline-model-converter/validate
+curl -X POST -H `curl 'JENKINS_URL/crumbIssuer/api/xml?xpath=concat(//crumbRequestField,":",//crumb)'` -F "jenkinsfile=<Jenkinsfile" JENKINS_URL/pipeline-model-converter/validate
 ```
 (the `crumbIssuer` bit is needed if your Jenkins master has CRSF enabled, as it should)
 
