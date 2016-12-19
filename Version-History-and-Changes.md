@@ -1,4 +1,11 @@
 The [plugin page on the Jenkins project wiki](https://wiki.jenkins-ci.org/display/JENKINS/Pipeline+Model+Definition+Plugin) always will contain a full list of changes in releases of the Declarative Pipelines plugin, but you can find more detail on specific changes here.
+
+## Version 0.8 (Beta 2)
+* *Release Date*: Unreleased
+* *Major Changes*:
+    * *COMPATIBILITY BREAKING SYNTAX CHANGE*: The `properties` section, previously known as `jobProperties`, has been renamed *again* and hopefully for the last time, to `options`.
+    * `options` also supports Declarative-specific configuration options, such as `skipDefaultCheckout`.
+
 ## Version 0.7 (Beta 1)
 * *Release Date*: December 13, 2016
 * *Major Changes*:
