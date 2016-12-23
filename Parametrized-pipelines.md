@@ -39,3 +39,11 @@ You can also ask for multiple choice items, and stack up the input required:
 ```
 
 The choices string is newline separated.
+
+although parameters are available in `env` they currently are not at the first build, therefore you should access them via `params`:
+
+```
+    sh "echo ${params.region}"
+```
+
+they might eventually be available in `env` to ([JENKINS-40241](https://issues.jenkins-ci.org/browse/JENKINS-40241))
