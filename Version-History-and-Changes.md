@@ -4,7 +4,9 @@ The [plugin page on the Jenkins project wiki](https://wiki.jenkins-ci.org/displa
 * *Release Date*: Unreleased
 * *Major Changes*:
     * *COMPATIBILITY BREAKING SYNTAX CHANGE*: The `properties` section, previously known as `jobProperties`, has been renamed *again* and hopefully for the last time, to `options`.
+    * *COMPATIBILITY BREAKING SYNTAX CHANGE*: The `wrappers` section has been removed. Its previous contents, such as `timeout`, `retry`, etc, now goes in `options`.
     * `options` also supports Declarative-specific configuration options, such as `skipDefaultCheckout`.
+    * Internationalization of error messages! Localization contributions welcome!
 
 ## Version 0.7 (Beta 1)
 * *Release Date*: December 13, 2016
