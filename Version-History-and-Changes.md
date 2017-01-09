@@ -39,7 +39,7 @@ The [plugin page on the Jenkins project wiki](https://wiki.jenkins-ci.org/displa
 
     agent none
     ```
-
+    * *COMPATIBILITY BREAKING SYNTAX CHANGE*: The `when` section has been significantly changed, adding new `branch`, `environment`, and `expression` options. The `expression` option is the equivalent of the previous `when` syntax.
     * *COMPATIBILITY BREAKING SYNTAX CHANGE*: The `properties` section, previously known as `jobProperties`, has been renamed *again* and hopefully for the last time, to `options`.
     * *COMPATIBILITY BREAKING SYNTAX CHANGE*: The `wrappers` section has been removed. Its previous contents, such as `timeout`, `retry`, etc, now goes in `options`.
     * `options` also supports Declarative-specific configuration options, such as `skipDefaultCheckout`.
