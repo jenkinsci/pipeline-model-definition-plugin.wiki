@@ -3,6 +3,43 @@ The [plugin page on the Jenkins project wiki](https://wiki.jenkins-ci.org/displa
 ## Version 0.8 (Beta 2)
 * *Release Date*: Unreleased
 * *Major Changes*:
+    * *COMPATIBILITY BREAKING SYNTAX CHANGE*: The `agent` section syntax has been changed to the following:
+    ```groovy
+    agent {
+        label "foo"
+    }
+
+    agent {
+        docker {
+           label "foo"
+           image "some-image"
+           args "--hi-there"
+        }
+    }
+
+    agent {
+        docker "some-image" // To run on any node without additional Docker arguments
+    }
+
+    agent {
+        // Runs on any node, builds a Docker image from "Dockerfile" and runs the build in a container using the resulting image.
+        dockerfile true
+    }
+
+    agent {
+        dockerfile {
+            // If building a Docker image from a file other than "Dockerfile" in the root of your source tree...
+            filename "OtherDockerfile"
+            // "label" and "args" can be used here too.
+        }
+    }
+
+    // "agent any" and "agent none" stay the same.
+    agent any
+
+    agent none
+    ```
+
     * *COMPATIBILITY BREAKING SYNTAX CHANGE*: The `properties` section, previously known as `jobProperties`, has been renamed *again* and hopefully for the last time, to `options`.
     * *COMPATIBILITY BREAKING SYNTAX CHANGE*: The `wrappers` section has been removed. Its previous contents, such as `timeout`, `retry`, etc, now goes in `options`.
     * `options` also supports Declarative-specific configuration options, such as `skipDefaultCheckout`.
