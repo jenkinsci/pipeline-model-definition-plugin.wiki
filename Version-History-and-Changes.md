@@ -1,7 +1,7 @@
 The [plugin page on the Jenkins project wiki](https://wiki.jenkins-ci.org/display/JENKINS/Pipeline+Model+Definition+Plugin) always will contain a full list of changes in releases of the Declarative Pipelines plugin, but you can find more detail on specific changes here.
 
 ## Version 0.8 (Beta 2)
-* *Release Date*: Unreleased
+* *Release Date*: January 10, 2017
 * *Major Changes*:
     * *COMPATIBILITY BREAKING SYNTAX CHANGE*: The `agent` section syntax has been changed to the following:
     ```groovy
