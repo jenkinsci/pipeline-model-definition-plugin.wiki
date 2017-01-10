@@ -14,7 +14,7 @@ The aim of all this is to shorten the length of the pipeline run.
 In this case, we will split our tests into two:
 ```
 pipeline {
-    agent label:''
+    agent { label '' }
     stages {
         stage("test") {
             steps {

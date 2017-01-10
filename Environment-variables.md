@@ -7,7 +7,7 @@ pipeline {
         FOO = "BAR"
     }
 
-    agent label:"master"
+    agent { label "master" }
 
     stages {
         stage("foo") {

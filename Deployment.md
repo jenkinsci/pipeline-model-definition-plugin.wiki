@@ -7,7 +7,9 @@ Adding more stages makes clear what your pipeline is doing.
 
 ```
 pipeline {
-     agent docker:'node'
+     agent {
+         docker 'node'
+     }
      stages {
          stage('build') {
              steps {
@@ -103,7 +105,9 @@ pipeline {
      stages {
 
          stage('Deploy - Staging') {
-             agent label:'master'
+             agent {
+                 label 'master'
+             }
              steps {
                 checkout scm
                 sh 'echo deploying $APP_NAME to staging...'
@@ -117,7 +121,9 @@ pipeline {
          }
 
          stage('Deploy - Production') {
-             agent label:'master'
+             agent {
+                 label 'master'
+             }
              steps {
                  sh 'echo deploying $APP_NAME to production'
              }             
@@ -164,7 +170,7 @@ pipeline {
 		
 	 	stage('Production') {
 			when {
-			   env.BRANCH_NAME == 'master'	
+			   branch "master"
 			}
 			steps {	
 			    parallel (

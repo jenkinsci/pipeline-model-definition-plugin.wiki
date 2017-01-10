@@ -42,7 +42,7 @@ pipeline {
         }
 
         stage('testing') {
-            agent label:'master'
+            agent { label 'master' }
             steps {
                 // use a different repo to get the test suite:
                 git 'https://github.com/jenkinsci/acceptance-test-harness'

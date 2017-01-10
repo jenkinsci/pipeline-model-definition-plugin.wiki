@@ -4,12 +4,14 @@ This specifies where and how Jenkins will run your build. This is required at th
 There are really 3 ways to use this (from quickest to most powerful): 
 
 ## 1. With Docker
-Use `agent docker:'node:6.0'` to specify that you want Jenkins to pull the `node:6.0` image from Docker Hub, and run the build inside it. This can pretty much be any image you like, your build steps and stages will run inside it. 
+Use `agent { docker 'node:6.0'` to specify that you want Jenkins to pull the `node:6.0` image from Docker Hub, and run the build inside it. This can pretty much be any image you like, your build steps and stages will run inside it.  }
 
 Example: 
 ```
 pipeline {
-    agent docker: 'node'
+    agent {
+        docker 'node'
+    }
     stages {
         stage("testing 123") {
             steps {
@@ -20,18 +22,18 @@ pipeline {
 }
 ```
 
-You can also use a Dockerfile in your source repository - with `agent dockerfile:true`, the Dockerfile at the root of your repository will be built and the resulting image will 
-  be used for a container your build will run in.
+You can also use a Dockerfile in your source repository - with `agent { dockerfile true }`, the Dockerfile at the root of your repository will be built and the resulting image will be used for a container your build will run in.
 
 
 ## 2. Specifying a Label for a Jenkins agent to run on
-This is useful for when you want to specify a particular machine size, or requirement.
-Use `agent label:'windows'` to specify that you want your build to run on an agent that is labelled as `windows`. If you make this `label:''` then it will run on any agent connected to your Jenkins master that is available. 
+This is useful for when you want to specify a particular machine size, or requirement. Use `agent { label 'windows' }` to specify that you want your build to run on an agent that is labelled as `windows`. If you make this `label ''` then it will run on any agent connected to your Jenkins master that is available. 
 
 Example (will use the `master` node): 
 ```
 pipeline {
-    agent label: 'master'
+    agent {
+        label 'master'
+    }
     stages {
         stage('testing 123') {
             steps {
@@ -57,14 +59,18 @@ pipeline {
             }
         }
         stage('build') {
-             agent label:'master'
+             agent {
+                 label 'master'
+             }
              steps {   
                 checkout scm
                 sh 'echo from master'
             }
         }
         stage('deploy') {
-            agent label:'deploy-host'
+            agent {
+                label 'deploy-host'
+            }
             steps {
                 sh './deploy-code-here'
             }

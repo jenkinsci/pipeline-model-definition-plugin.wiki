@@ -12,7 +12,7 @@ The `sh` step is used to execute a shell command.
 
 ```
 pipeline {
-    agent label:'master'
+    agent { label 'master' }
     stages {
        stage('build') {
           steps {
@@ -35,7 +35,7 @@ The `bat` step is used to execute a batch command.
 
 ```
 pipeline {
-    agent label:'master'
+    agent { label 'master' }
     stages {
        stage('build') {
           steps {
@@ -59,7 +59,7 @@ There are some powerful steps that "wrap" other steps that can easily solve prob
 
 ```
 pipeline {
-     agent label:'master'
+     agent { label 'master' }
      stages {
          stage('deploy') {
              steps {
@@ -96,7 +96,7 @@ When the build has run, you may need to run steps to clean up, or take some acti
 
 ```
 pipeline {
-    agent label:'master'
+    agent { label 'master' }
     stages {
        stage('test') {
           steps {
@@ -130,7 +130,7 @@ You can also run cleanup steps per stage as well if you like:
 
 ```
 pipeline {
-    agent label:'master'
+    agent { label 'master' }
     stages {
        stage('test') {
         post {

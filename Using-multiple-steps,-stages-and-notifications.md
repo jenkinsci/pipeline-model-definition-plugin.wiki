@@ -7,7 +7,7 @@ pipeline {
         jdk "Oracle JDK 8u40"
     }
 
-    agent label:"any-executor"
+    agent { label "any-executor" }
 
     stages {
         stage("build") {

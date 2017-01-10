@@ -12,7 +12,7 @@ should not be visible
 
 ```groovy
 pipeline {
-  agent docker:'maven:3.3.3'
+  agent { docker 'maven:3.3.3' }
   stages {
     stage('build') {
       steps {
@@ -28,7 +28,7 @@ pipeline {
 
 ```groovy
 pipeline {
-  agent docker:'node:6.3'
+  agent { docker 'node:6.3' }
   stages {
     stage('build') {
       steps {
@@ -45,7 +45,7 @@ pipeline {
 
 ```groovy
 pipeline {
-  agent docker:'ruby:2.1'
+  agent { docker 'ruby:2.1' }
   stages {
     stage('build') {
       steps {
@@ -60,7 +60,7 @@ pipeline {
 ## Python
 ```groovy
 pipeline {
-  agent docker:'python:3.5.1'
+  agent { docker 'python:3.5.1' }
   stages {
     stage('build') {
       steps {
@@ -76,7 +76,7 @@ pipeline {
 
 ```groovy
 pipeline {
-  agent docker:'php'
+  agent { docker 'php' }
   stages {
     stage('build') {
       steps {

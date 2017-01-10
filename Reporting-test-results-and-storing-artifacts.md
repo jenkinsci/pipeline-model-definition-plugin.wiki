@@ -39,7 +39,7 @@ A more complete example:
 
 ```groovy
 pipeline {
-    agent docker:"java"
+    agent { docker "java" }
     stages {
         stage("build") {
             steps {

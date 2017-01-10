@@ -27,13 +27,13 @@ pipeline {
 
 # Wrapping steps around pipelines
 
-You can use block-scoped steps like `retry` or `timeout` in a stage, but you can also use those steps across the whole build using the `wrappers` section.
+You can use block-scoped steps like `retry` or `timeout` in a stage, but you can also use those steps across the whole build using the `options` section.
 
 ```
 pipeline {
     agent any
     
-    wrappers {
+    options {
        retry(3)
        timeout time:5, units:'MINUTES'
     }
@@ -54,7 +54,7 @@ The most common usage of this would be to chose what branch to run a stage on:
 ```
    stage('production') {
         when {
-            env.BRANCH == 'master'
+            branch "master"
         }
         steps ...
    }
