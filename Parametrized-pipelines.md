@@ -3,6 +3,8 @@ These parameters can control what the pipeline does, for example what environmen
 
 # Parameters
 
+Valid parameter types are `booleanParam`, `choice`, `file`, `text`, `password`, `run`, or `string`.
+
 ```
 pipeline {
     agent any
@@ -14,7 +16,7 @@ pipeline {
     stages {
         stage("foo") {
             steps {
-                echo "flag: ${env.FLAG}"
+                echo "flag: ${params.FLAG}"
             }
         }
     }
@@ -23,27 +25,27 @@ pipeline {
 
 This will ask for a true/false value when the pipeline is run.
 
-You can also ask for string input:
+You can ask for string input:
 
 ```
-stringParam(defaultValue: true, description: '', name: 'flag')
+string(defaultValue: true, description: '', name: 'flag')
 ```
 
 You can also ask for multiple choice items, and stack up the input required:
 
 ```
     parameters {
-        stringParam(defaultValue: "TEST", description: 'What environment?', name: 'flag')
-        choiceParam(choices: 'US-EAST-1\nUS-WEST-2', description: 'What AWS region?', name: 'region')
+        string(defaultValue: "TEST", description: 'What environment?', name: 'flag')
+        // choices are newline separated
+        choice(choices: 'US-EAST-1\nUS-WEST-2', description: 'What AWS region?', name: 'region')
     }
 ```
 
-The choices string is newline separated.
 
-although parameters are available in `env` they currently are not at the first build, therefore you should access them via `params`:
+Although parameters are available in `env` they currently are created before the first time the pipeline is run, therefore you should access them via `params`:
 
 ```
     sh "echo ${params.region}"
 ```
 
-they might eventually be available in `env` to ([JENKINS-40241](https://issues.jenkins-ci.org/browse/JENKINS-40241))
+They might eventually be available in `env`. ([JENKINS-40241](https://issues.jenkins-ci.org/browse/JENKINS-40241))
