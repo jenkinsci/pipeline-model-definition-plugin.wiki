@@ -12,6 +12,7 @@
 * [Pipeline options and log rotation](Pipeline-properties)
 * [Jenkinsfile validation from the CLI](Validating-(or-linting)-a-Declarative-Jenkinsfile-from-the-command-line)
 * [Advanced pipeline authoring](Advanced)
+* [Syntax reference](Syntax-Reference)
 * [Version history and changes](Version-History-and-Changes)
 
 **Examples**
