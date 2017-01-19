@@ -10,13 +10,13 @@ pipeline {
     agent any
 
     parameters {
-        booleanParam(defaultValue: true, description: '', name: 'flag')
+        booleanParam(defaultValue: true, description: '', name: 'userFlag')
     }
 
     stages {
         stage("foo") {
             steps {
-                echo "flag: ${params.FLAG}"
+                echo "flag: ${params.userFlag}"
             }
         }
     }
@@ -28,14 +28,14 @@ This will ask for a true/false value when the pipeline is run.
 You can ask for string input:
 
 ```
-string(defaultValue: true, description: '', name: 'flag')
+string(defaultValue: true, description: '', name: 'userFlag')
 ```
 
 You can also ask for multiple choice items, and stack up the input required:
 
 ```
     parameters {
-        string(defaultValue: "TEST", description: 'What environment?', name: 'flag')
+        string(defaultValue: "TEST", description: 'What environment?', name: 'userFlag')
         // choices are newline separated
         choice(choices: 'US-EAST-1\nUS-WEST-2', description: 'What AWS region?', name: 'region')
     }
