@@ -1,5 +1,13 @@
 The [plugin page on the Jenkins project wiki](https://wiki.jenkins-ci.org/display/JENKINS/Pipeline+Model+Definition+Plugin) always will contain a full list of changes in releases of the Declarative Pipelines plugin, but you can find more detail on specific changes here.
 
+## Version 0.9 (Beta 3)
+* *Release Date*: January 25, 2017
+* *Major Changes*:
+    * Final beta (unless blocker bugs are discovered) - no non-blocker changes to be added between this release and 1.0.
+    * Option added to run per-stage `docker` or `dockerfile` agents on the same node as specified at the top-level. 
+    * Default SCM checkout moved to run on the actual node even if `docker` or `dockerfile` agent is used at top-level.
+    * Addition of `registryUrl` and `registryCredentialsId` options for `docker` and `dockerfile` agents using private registries.
+
 ## Version 0.8 (Beta 2)
 * *Release Date*: January 10, 2017
 * *Major Changes*:
