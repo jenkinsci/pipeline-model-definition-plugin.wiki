@@ -24,6 +24,34 @@ pipeline {
 
 You can also use a Dockerfile in your source repository - with `agent { dockerfile true }`, the Dockerfile at the root of your repository will be built and the resulting image will be used for a container your build will run in.
 
+### Reusing node/workspace with per-stage Docker agents
+Additionally, if you're running a Docker agent for a specific stage while specifying `agent { label 'whatever' }` at the top level, you can ensure that this stage will use the same node and workspace as the rest of the Pipeline:
+
+```
+pipeline {
+  agent {
+    label 'whatever'
+  }
+  stages {
+    stage('build') {
+      steps {
+        sh "./build-artifact.sh"
+      }
+    }
+    stage('test in docker') {
+      agent {
+        docker {
+          image 'ubuntu:16.04'
+          reuseNode true
+        }
+      }
+      steps {
+        sh "./run-tests-in-docker.sh"
+      }
+    }
+  }
+}
+```   
 
 ## 2. Specifying a Label for a Jenkins agent to run on
 This is useful for when you want to specify a particular machine size, or requirement. Use `agent { label 'windows' }` to specify that you want your build to run on an agent that is labelled as `windows`. If you make this `label ''` then it will run on any agent connected to your Jenkins master that is available. 
