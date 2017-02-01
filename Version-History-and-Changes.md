@@ -1,4 +1,8 @@
 The [plugin page on the Jenkins project wiki](https://wiki.jenkins-ci.org/display/JENKINS/Pipeline+Model+Definition+Plugin) always will contain a full list of changes in releases of the Declarative Pipelines plugin, but you can find more detail on specific changes here.
+## Version 1.0
+* *Release Date*: February 1, 2017
+* *Major Changes*:
+    * First non-beta release!
 
 ## Version 0.9 (Beta 3)
 * *Release Date*: January 25, 2017
