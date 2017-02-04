@@ -1,8 +1,3 @@
-# Installing Jenkins
+# Documentation moved
 
-1. link:https://jenkins.io[Download Jenkins] to your computer.
-2. Open up your console and terminal in your download directory and run `java -jar jenkins.war`
-3. Browse to `http://localhost:8080` and follow the instructions to complete the installation.
-4. Most examples will require you to have link:https://docs.docker.com/engine/installation/[installed Docker] on the same computer as Jenkins.
-
-When installation is complete you can begin to link:Getting-Started[create your first Pipeline].
+You can find the documentation at https://jenkins.io/doc/[jenkins.io]
