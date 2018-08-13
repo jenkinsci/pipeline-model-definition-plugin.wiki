@@ -36,7 +36,7 @@ You can also ask for multiple choice items, and stack up the input required:
 ```
     parameters {
         string(defaultValue: "TEST", description: 'What environment?', name: 'userFlag')
-        choice(choices: 'US-EAST-1', 'US-WEST-2', description: 'What AWS region?', name: 'region')
+        choice(choices: ['US-EAST-1', 'US-WEST-2'], description: 'What AWS region?', name: 'region')
     }
 ```
 
